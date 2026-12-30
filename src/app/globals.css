@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --stone: #ffffff;
+  --stone-deep: #f3f4f6;
+  --ink: #0d0f12;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bronze: #1d1e20;
+  --bronze-dark: #0d0f12;
+  --paper: #ffffff;
+  --font-sans: var(--font-work-sans);
+  --font-serif: var(--font-archivo);
+}
+
+@theme inline {
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-bronze: var(--bronze);
+  --font-sans: var(--font-work-sans);
+  --font-serif: var(--font-archivo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--stone);
+  color: #1d1e20;
+  font-family: var(--font-work-sans), "Work Sans", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-archivo), Archivo, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.brand-mark {
+  color: #1d1e20;
+  line-height: 1;
+}
+
+.brand-mark-header {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0.01em;
+}
+
+.tool-name {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.tool-name strong {
+  font-weight: 700;
+}
+
+.brand-mark-quote {
+  font-family: var(--font-archivo), Archivo, sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark-quote span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-archivo), Archivo, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #1d1e20;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}
