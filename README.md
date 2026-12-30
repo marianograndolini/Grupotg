@@ -11,14 +11,15 @@ Herramienta para cotizar venta de mármol por metro cuadrado, con acceso por mai
 
 ## Puntos de extensión
 
-### Logo
+### Logo y tipografía
 
-El logo todavía no está cargado. La interfaz y el presupuesto reservan un recuadro (`data-logo-slot="grupo-tg"`).
+Se usan las marcas y tipografías de grupotgsrl.com:
 
-Cuando llegue el archivo:
+- Encabezado: **GRUPO TG** en Montserrat.
+- Presupuesto: **GRUPO TG** en Archivo, con el lema **Lusso accessibile.**
+- Títulos: Archivo. Texto: Work Sans.
 
-1. Copiarlo a `public/logo-grupo-tg.svg` (o `.png`).
-2. En `src/data/catalog.ts`, poner `company.logoSrc` en `"/logo-grupo-tg.svg"`.
+El sitio no publica un archivo de logo en imagen. Si más adelante llega uno, se puede reemplazar el componente `LogoSlot`.
 
 ### Catálogo de productos
 

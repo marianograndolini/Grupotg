@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { company } from "@/data/catalog";
 import type { SessionUser } from "@/lib/auth";
 import { LogoSlot } from "./LogoSlot";
 
@@ -25,12 +24,9 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
     <div className="min-h-screen">
       <header className="no-print border-b border-[var(--line)] bg-[var(--paper)]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-          <div className="flex items-center gap-3">
-            <LogoSlot compact />
-            <div>
-              <p className="font-serif text-3xl leading-none">{company.name}</p>
-              <p className="text-sm text-[var(--muted)]">Presupuestador de venta</p>
-            </div>
+          <div className="flex items-center gap-4">
+            <LogoSlot />
+            <p className="text-sm text-[var(--muted)]">Presupuestador de venta</p>
           </div>
           <div className="flex items-center gap-3 text-sm">
             <span className="text-[var(--muted)]">

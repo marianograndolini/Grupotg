@@ -192,11 +192,14 @@ export function QuoteBuilder({ user }: { user: SessionUser }) {
     const sheet = document.getElementById("presupuesto");
     if (!sheet) return;
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${quoteNumber}</title>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Work+Sans:wght@400;500&display=swap">
       <style>
-        body{font-family:Georgia,serif;color:#1d1914;margin:32px}
+        body{font-family:"Work Sans",sans-serif;color:#1d1e20;margin:32px}
         table{width:100%;border-collapse:collapse;margin-top:16px}
-        th,td{border-bottom:1px solid #ddd2c4;text-align:left;padding:8px 4px;font-family:Arial,sans-serif;font-size:14px}
-        .muted{color:#6d645b}
+        th,td{border-bottom:1px solid #e5e7eb;text-align:left;padding:8px 4px;font-family:"Work Sans",sans-serif;font-size:14px}
+        .brand-mark-quote{font-family:Archivo,sans-serif;font-weight:700;font-size:40px;line-height:1}
+        .brand-mark-quote span{display:block;margin-top:6px;font-size:14px}
+        .font-serif{font-family:Archivo,sans-serif}
       </style></head><body>${sheet.innerHTML}</body></html>`;
     const blob = new Blob([html], { type: "text/html" });
     const url = URL.createObjectURL(blob);
@@ -397,13 +400,7 @@ export function QuoteBuilder({ user }: { user: SessionUser }) {
           className="print-sheet rounded-3xl border border-[var(--line)] bg-white p-6 shadow-[0_16px_40px_rgba(50,36,20,0.06)]"
         >
           <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-4">
-            <div className="flex items-center gap-4">
-              <LogoSlot />
-              <div>
-                <p className="font-serif text-4xl leading-none">{company.name}</p>
-                <p className="mt-1 text-sm text-[var(--muted)]">{company.tagline}</p>
-              </div>
-            </div>
+            <LogoSlot variant="quote" />
             <div className="text-right text-sm">
               <p className="font-medium">Presupuesto</p>
               <p>{quoteNumber}</p>

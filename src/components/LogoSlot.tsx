@@ -1,20 +1,18 @@
 import { company } from "@/data/catalog";
 
-export function LogoSlot({ compact = false }: { compact?: boolean }) {
+export function LogoSlot({ variant = "header" }: { variant?: "header" | "quote"; compact?: boolean }) {
+  if (variant === "quote") {
+    return (
+      <div className="brand-mark brand-mark-quote" data-logo-slot="grupo-tg" aria-label={company.logoAlt}>
+        {company.wordmark}
+        <span>{company.tagline}</span>
+      </div>
+    );
+  }
+
   return (
-    <div
-      className="logo-slot"
-      data-logo-slot="grupo-tg"
-      style={compact ? { width: 72, height: 72 } : undefined}
-      aria-label={company.logoSrc ? company.logoAlt : "Espacio reservado para el logo de Grupo TG"}
-    >
-      {company.logoSrc ? (
-        // El archivo se sirve desde public/ cuando company.logoSrc quede definido.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={company.logoSrc} alt={company.logoAlt} />
-      ) : (
-        <span>Logo</span>
-      )}
+    <div className="brand-mark brand-mark-header" data-logo-slot="grupo-tg" aria-label={company.logoAlt}>
+      {company.wordmark}
     </div>
   );
 }

@@ -2,8 +2,8 @@
  * Catálogo y datos de empresa de Grupo TG.
  *
  * Puntos de extensión:
- * - Logo: copiar el archivo a `public/logo-grupo-tg.svg` (o .png) y completar `company.logoSrc`.
- *   Mientras `logoSrc` sea null, la interfaz y el presupuesto reservan el lugar del logo.
+ * - Logo: el sitio usa dos marcas tipográficas, no un archivo de imagen.
+ *   Encabezado: "GRUPO TG" en Montserrat. Presupuesto: "GRUPO TG" en Archivo, con "Lusso accessibile."
  * - Productos: agregar filas en `products` con nombre, material, precio por m² y los campos opcionales.
  *   El arreglo empieza vacío a propósito: el listado real se carga después.
  * - Extras: agregar filas en `extras`. Envío, ingletado y traforo ya están definidos.
@@ -38,13 +38,9 @@ export type ExtraDefinition = {
 
 export const company = {
   name: "Grupo TG",
-  tagline: "Mármoles y piedras",
-  /**
-   * Ruta pública del logo, por ejemplo "/logo-grupo-tg.svg".
-   * Dejar en null hasta recibir el archivo. No inventar un logo.
-   */
-  logoSrc: null as string | null,
-  logoAlt: "Logo de Grupo TG",
+  wordmark: "GRUPO TG",
+  tagline: "Lusso accessibile.",
+  logoAlt: "Grupo TG",
   currency: "ARS",
   locale: "es-AR",
   /** Alícuota de IVA. null = el presupuesto no calcula impuesto. */

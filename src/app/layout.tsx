@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
+import { Archivo, Montserrat, Work_Sans } from "next/font/google";
 import "./globals.css";
 
-const sans = Source_Sans_3({
-  variable: "--font-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  weight: ["400", "600", "700"],
 });
 
-const serif = Cormorant_Garamond({
-  variable: "--font-serif",
+const workSans = Work_Sans({
+  variable: "--font-work-sans",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500"],
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -25,7 +32,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${sans.variable} ${serif.variable} antialiased`}>{children}</body>
+      <body className={`${archivo.variable} ${workSans.variable} ${montserrat.variable} antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }
