@@ -60,6 +60,16 @@ textarea {
   letter-spacing: 0.01em;
 }
 
+.tool-name {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.tool-name strong {
+  font-weight: 700;
+}
+
 .brand-mark-quote {
   font-family: var(--font-archivo), Archivo, sans-serif;
   font-weight: 700;

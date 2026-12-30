@@ -44,7 +44,7 @@ export default function AccessPage() {
   return (
     <AuthFrame
       title="Ingresá con tu mail"
-      subtitle="Te enviamos un código de verificación para entrar al presupuestador."
+      subtitle="Te enviamos un código de verificación para entrar a MARMOLERIA."
     >
       <form onSubmit={onSubmit} className="grid gap-4">
         <label className="grid gap-2 text-sm">

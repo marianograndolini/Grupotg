@@ -1,4 +1,6 @@
-# Presupuestador Grupo TG
+# MARMOLER**IA**
+
+Herramienta de Grupo TG para presupuestar venta de mármol.
 
 Herramienta para cotizar venta de mármol por metro cuadrado, con acceso por mail y un presupuesto imprimible.
 

@@ -17,12 +17,12 @@ const workSans = Work_Sans({
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Presupuestador · Grupo TG",
-  description: "Presupuestos de venta de mármol por metro cuadrado.",
+  title: "MARMOLERIA · Grupo TG",
+  description: "Herramienta de presupuestos de venta de mármol por metro cuadrado.",
 };
 
 export default function RootLayout({

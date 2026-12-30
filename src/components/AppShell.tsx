@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { SessionUser } from "@/lib/auth";
 import { LogoSlot } from "./LogoSlot";
+import { ToolName } from "./ToolName";
 
 export function AppShell({ user, children }: { user: SessionUser; children: React.ReactNode }) {
   const pathname = usePathname();
@@ -26,7 +27,7 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
           <div className="flex items-center gap-4">
             <LogoSlot />
-            <p className="text-sm text-[var(--muted)]">Presupuestador de venta</p>
+            <ToolName className="text-lg text-[var(--ink)]" />
           </div>
           <div className="flex items-center gap-3 text-sm">
             <span className="text-[var(--muted)]">
