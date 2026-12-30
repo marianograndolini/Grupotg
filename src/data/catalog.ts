@@ -4,27 +4,22 @@
  * Puntos de extensión:
  * - Logo: el sitio usa dos marcas tipográficas, no un archivo de imagen.
  *   Encabezado: "GRUPO TG" en Montserrat. Presupuesto: "GRUPO TG" en Archivo, con "Lusso accessibile."
- * - Productos: agregar filas en `products` con nombre, material, precio por m² y los campos opcionales.
- *   El arreglo empieza vacío a propósito: el listado real se carga después.
+ * - Productos: `src/data/products.ts` carga la lista de octubre 2026, agrupada,
+ *   con costo de marmolería, costo CMM y PSP.
  * - Extras: agregar filas en `extras`. Envío, ingletado y traforo ya están definidos.
  *   Si `unitPrice` es null, quien cotiza carga el precio en el presupuesto.
  */
 
-export type ExtraUnit = "m2" | "ml" | "unidad" | "viaje" | "fijo";
+import { catalogProducts, type CatalogProduct } from "./products";
 
-export type MarbleProduct = {
-  id: string;
-  /** Nombre comercial, por ejemplo "Carrara". */
-  name: string;
-  /** Familia o tipo: mármol, granito, cuarzo, sinterizado, etc. */
-  material: string;
-  /** Precio de venta por metro cuadrado, en pesos. null = todavía sin precio. */
-  pricePerM2: number | null;
-  thicknessMm?: number;
-  finish?: string;
-  notes?: string;
-  active: boolean;
-};
+export type { CatalogProduct, Currency, PriceVariant } from "./products";
+export { catalogProducts };
+
+export type ExtraUnit = "m2" | "ml" | "unidad" | "viaje" | "fijo";
+export type CostBasis = "marmoleria" | "cmm";
+export type SlabTier = "extra" | "estandar" | "comercial" | "oferta";
+
+export const defaultMarkupPercent = 15;
 
 export type ExtraDefinition = {
   id: string;
@@ -49,20 +44,7 @@ export const company = {
   quoteValidityDays: 15,
 };
 
-/**
- * Listado oficial de productos. Vacío hasta que se pase el catálogo.
- * Ejemplo de fila, no cargar datos reales acá hasta tenerlos:
- * {
- *   id: "carrara",
- *   name: "Carrara",
- *   material: "Mármol",
- *   pricePerM2: 0,
- *   thicknessMm: 20,
- *   finish: "Pulido",
- *   active: true,
- * }
- */
-export const products: MarbleProduct[] = [];
+export const products: CatalogProduct[] = catalogProducts;
 
 export const extras: ExtraDefinition[] = [
   {
@@ -99,8 +81,12 @@ export const unitLabels: Record<ExtraUnit, string> = {
   fijo: "fijo",
 };
 
-export function activeProducts(): MarbleProduct[] {
-  return products.filter((product) => product.active);
+export function activeProducts(): CatalogProduct[] {
+  return products;
+}
+
+export function findProduct(id: string): CatalogProduct | undefined {
+  return products.find((product) => product.id === id);
 }
 
 export function activeExtras(): ExtraDefinition[] {

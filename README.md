@@ -23,12 +23,15 @@ El sitio no publica un archivo de logo en imagen. Si más adelante llega uno, se
 
 ### Catálogo de productos
 
-`products` en `src/data/catalog.ts` empieza vacío. Cada producto admite:
+`src/data/products.ts` tiene la lista de octubre 2026, agrupada por familia. Cada material trae:
 
-- `id`, `name`, `material`, `pricePerM2`
-- opcionales: `thicknessMm`, `finish`, `notes`, `active`
+- costo de marmolería
+- costo CMM
+- PSP
 
-Mientras el listado esté vacío, cada pieza se cotiza a mano con nombre, material y precio por m².
+En **Costos internos** se elige si el costo es marmolería o CMM, y el recargo sobre el PSP arranca en 15% y se puede subir o bajar. Con eso se calculan el costo y el margen bruto. Esa parte no se imprime en el presupuesto del cliente.
+
+Los granitos nacionales tienen el material y el PSP en pesos, y el CMM en dólares. Para el margen hace falta cargar la cotización del dólar.
 
 ### Extras
 

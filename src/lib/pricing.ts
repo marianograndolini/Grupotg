@@ -48,7 +48,37 @@ export function quoteTotals(
   };
 }
 
-export function formatMoney(value: number, locale = "es-AR", currency = "ARS"): string {
+export function salePricePerM2(psp: number, markupPercent: number): number {
+  return roundMoney(psp * (1 + markupPercent / 100));
+}
+
+export function grossMargin(sale: number, cost: number): { amount: number; percent: number | null } {
+  const amount = roundMoney(sale - cost);
+  return {
+    amount,
+    percent: sale === 0 ? null : roundMoney((amount / sale) * 100),
+  };
+}
+
+export function costInSaleCurrency(
+  cost: number,
+  costCurrency: "USD" | "ARS",
+  saleCurrency: "USD" | "ARS",
+  usdRate: number | null,
+): number | null {
+  if (costCurrency === saleCurrency) return cost;
+  if (costCurrency === "USD" && saleCurrency === "ARS") {
+    if (usdRate == null || usdRate <= 0) return null;
+    return roundMoney(cost * usdRate);
+  }
+  if (costCurrency === "ARS" && saleCurrency === "USD") {
+    if (usdRate == null || usdRate <= 0) return null;
+    return roundMoney(cost / usdRate);
+  }
+  return null;
+}
+
+export function formatMoney(value: number, currency: "USD" | "ARS" = "ARS", locale = "es-AR"): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
